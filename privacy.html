@@ -80,7 +80,8 @@
     <ul>
       <li>계정, 차, 구성원, 주차 위치, 기압, 층과 자리, 사진, 운행 기록, 초대와 요청 정보는 Firebase(Cloud Firestore, Cloud Functions)에 저장되며, 통신 구간 암호화가 적용된 Firebase SDK를 통해 전송됩니다.</li>
       <li>차 블루투스 정보, 앱 설정, 일부 캐시는 사용자 기기 내 앱 저장소에만 저장됩니다.</li>
-      <li>주소로 집 위치를 찾는 경우, 입력한 검색어가 OpenStreetMap Nominatim 지오코딩 서비스로 전송됩니다.</li>
+      <li>주소로 집 위치를 찾는 경우 입력한 검색어가, 주차한 곳의 이름(도로명 주소)을 표시하는 경우 주차 위치 좌표가 OpenStreetMap Nominatim 지오코딩 서비스로 전송됩니다.</li>
+      <li>층 추정을 보정하기 위해 약 1km 단위로 반올림한 위치 좌표가 Open-Meteo 날씨 서비스로 전송되어 그 지역의 기압 정보를 받아옵니다.</li>
       <li>지도를 표시하기 위해 OpenStreetMap 지도 타일 서버에 지도 이미지가 요청되며, 이 과정에서 IP 주소와 보고 있는 지도 영역이 해당 서버에 전달될 수 있습니다.</li>
       <li>광고가 표시되는 경우 Google Mobile Ads SDK를 통해 광고 관련 정보가 Google 및 그 파트너에게 전송될 수 있습니다. 사용자는 Android 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
       <li>앱은 사용자의 정보를 판매하지 않습니다.</li>
@@ -102,7 +103,8 @@
       <li>Firebase/Google Cloud: 익명 인증, 데이터 저장, 서버 기능, 알림 발송에 사용됩니다.</li>
       <li>Google Play 서비스: 전화번호 힌트, 위치 확인, Block Store 복구에 사용됩니다.</li>
       <li>Google AdMob: 광고 제공, 광고 성과 측정, 부정 이용 방지에 사용됩니다.</li>
-      <li>OpenStreetMap(지도 타일, Nominatim): 지도 표시와 주소 검색에 사용됩니다.</li>
+      <li>OpenStreetMap(지도 타일, Nominatim): 지도 표시, 주소 검색, 주차한 곳 이름 표시에 사용됩니다.</li>
+      <li>Open-Meteo: 층 추정 보정을 위한 지역 기압 정보 조회에 사용됩니다.</li>
       <li>Google의 개인정보 처리 방식은 Google 개인정보처리방침 및 Google 파트너 사이트 정책을 따릅니다.
         <br />
         Google 개인정보처리방침: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>
@@ -112,12 +114,14 @@
         Firebase 개인정보 및 보안 안내: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a>
         <br />
         OpenStreetMap 개인정보처리방침: <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a>
+        <br />
+        Open-Meteo 이용약관 및 개인정보: <a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a>
       </li>
     </ul>
 
     <h2>7. 국외 서비스 이용 안내</h2>
     <p>
-      앱은 Firebase/Google Cloud, Google Play 서비스, Google AdMob, OpenStreetMap 등 국외 사업자가 제공하는 서비스를 사용합니다.
+      앱은 Firebase/Google Cloud, Google Play 서비스, Google AdMob, OpenStreetMap, Open-Meteo 등 국외 사업자가 제공하는 서비스를 사용합니다.
       이 과정에서 서비스 제공에 필요한 정보가 국외 서버로 전송 또는 저장될 수 있으며,
       각 서비스 제공자의 개인정보처리방침 및 보관 정책이 적용됩니다.
     </p>
@@ -130,7 +134,7 @@
       <li>카메라 권한(선택): 주차 기둥 사진을 찍기 위해 사용됩니다.</li>
       <li>알림 권한(선택): 가족의 기록, 요청, 공유 범위 변경을 알리기 위해 사용됩니다.</li>
       <li>배터리 최적화 제외(선택): 일부 기기에서 자동 기록이 빠지지 않도록 하기 위해 요청할 수 있습니다.</li>
-      <li>인터넷 접근: 데이터 동기화, 지도 표시, 주소 검색, 광고 제공을 위해 사용됩니다.</li>
+      <li>인터넷 접근: 데이터 동기화, 지도 표시, 주소 검색, 기압 정보 조회, 광고 제공을 위해 사용됩니다.</li>
       <li>사용자는 기기 설정에서 권한을 언제든지 변경하거나 철회할 수 있습니다.</li>
     </ul>
 
@@ -144,7 +148,7 @@
 
     <h2>10. 이용자의 권리</h2>
     <ul>
-      <li>사용자는 앱에서 공유 범위를 바꾸거나, 차에서 나가거나, 계정을 삭제할 수 있습니다.</li>
+      <li>사용자는 앱에서 공유 범위를 바꾸거나, 차에서 나가거나, 계정을 삭제할 수 있습니다. 삭제 방법은 <a href="delete.html">계정 삭제 안내</a>를 참고해 주세요.</li>
       <li>사용자는 기기 설정에서 권한을 관리하거나 철회할 수 있습니다.</li>
       <li>그 밖에 정보의 확인 또는 삭제를 원하면 아래 문의처로 연락할 수 있습니다.</li>
     </ul>
